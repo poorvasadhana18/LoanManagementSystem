@@ -1,0 +1,140 @@
+{
+  "info": {
+    "name": "Loan Management - Backend",
+    "_postman_id": "loan-management-collection",
+    "description": "Collection to test the Spring Boot Loan Management backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health - Root",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": ["/"]
+        }
+      }
+    },
+    {
+      "name": "Create Customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"creditScore\": 720.0,\n  \"phone\": \"1234567890\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/customers", "host": ["{{baseUrl}}"], "path": ["api","customers"] }
+      }
+    },
+    {
+      "name": "List Customers",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/customers", "host": ["{{baseUrl}}"], "path": ["api","customers"] } }
+    },
+    {
+      "name": "Get Customer by ID",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/customers/:id", "host": ["{{baseUrl}}"], "path": ["api","customers",":id"] } }
+    },
+    {
+      "name": "Update Customer",
+      "request": {
+        "method": "PUT",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Jane Doe Updated\",\n  \"email\": \"jane@example.com\",\n  \"creditScore\": 730.0,\n  \"phone\": \"0987654321\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/customers/:id", "host": ["{{baseUrl}}"], "path": ["api","customers",":id"] }
+      }
+    },
+    {
+      "name": "Delete Customer",
+      "request": { "method": "DELETE", "header": [], "url": { "raw": "{{baseUrl}}/api/customers/:id", "host": ["{{baseUrl}}"], "path": ["api","customers",":id"] } }
+    },
+    {
+      "name": "Paginate Customers",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/customers/page/0/10", "host": ["{{baseUrl}}"], "path": ["api","customers","page","0","10"] } }
+    },
+    {
+      "name": "Get Customer by Email",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/customers/email/jane@example.com", "host": ["{{baseUrl}}"], "path": ["api","customers","email","jane@example.com"] } }
+    },
+    {
+      "name": "Get Customers by Credit Score",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/customers/creditScore/700.0", "host": ["{{baseUrl}}"], "path": ["api","customers","creditScore","700.0"] } }
+    },
+    {
+      "name": "Create Loan",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"amount\": 50000,\n  \"termMonths\": 60,\n  \"interestRate\": 7.5,\n  \"status\": \"PENDING\",\n  \"customerId\": 1,\n  \"loanTypeId\": 1\n}" },
+        "url": { "raw": "{{baseUrl}}/api/loans", "host": ["{{baseUrl}}"], "path": ["api","loans"] }
+      }
+    },
+    {
+      "name": "List Loans",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/loans", "host": ["{{baseUrl}}"], "path": ["api","loans"] } }
+    },
+    {
+      "name": "Get Loan by ID",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/loans/:id", "host": ["{{baseUrl}}"], "path": ["api","loans",":id"] } }
+    },
+    {
+      "name": "Update Loan",
+      "request": {
+        "method": "PUT",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"amount\": 55000,\n  \"termMonths\": 60,\n  \"interestRate\": 7.0,\n  \"status\": \"APPROVED\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/loans/:id", "host": ["{{baseUrl}}"], "path": ["api","loans",":id"] }
+      }
+    },
+    {
+      "name": "Get Loans by Status",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/loans/status/APPROVED", "host": ["{{baseUrl}}"], "path": ["api","loans","status","APPROVED"] } }
+    },
+    {
+      "name": "Create LoanType",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Home Loan\",\n  \"description\": \"Long-term housing loan\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/loantypes", "host": ["{{baseUrl}}"], "path": ["api","loantypes"] }
+      }
+    },
+    {
+      "name": "List LoanTypes",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/loantypes", "host": ["{{baseUrl}}"], "path": ["api","loantypes"] } }
+    },
+    {
+      "name": "Update LoanType",
+      "request": {
+        "method": "PUT",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Home Loan Updated\",\n  \"description\": \"Updated description\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/loantypes/:id", "host": ["{{baseUrl}}"], "path": ["api","loantypes",":id"] }
+      }
+    },
+    {
+      "name": "Create Payment",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"loanId\": 1,\n  \"amount\": 1000,\n  \"date\": \"2025-12-26\"\n}" },
+        "url": { "raw": "{{baseUrl}}/payments", "host": ["{{baseUrl}}"], "path": ["payments"] }
+      }
+    },
+    {
+      "name": "List Payments",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/payments", "host": ["{{baseUrl}}"], "path": ["payments"] } }
+    }
+  ]
+}
